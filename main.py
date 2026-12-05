@@ -405,8 +405,7 @@ def main():
     
 if not workout_started:
 
-    st.markdown(
-        """
+        html_content =textwrap.dedent("""
         <div style="
             border: 2px dashed #555;
             border-radius: 12px;
@@ -426,36 +425,44 @@ if not workout_started:
                 to activate the camera and AI coach.
             </p>
         </div>
-        """,
-        unsafe_allow_html=True
-    )
+        """)
 
-else:
+        st.markdown(html_content, unsafe_allow_html=True)
 
-    context = webrtc_streamer(
-        key="exercise-analysis",
-        mode=WebRtcMode.SENDRECV,
-        video_processor_factory=VideoProcessorClass,
-        rtc_configuration={
-            "iceServers": [
-                {"urls": ["stun:stun.l.google.com:19302"]}
-            ]
-        },
-        media_stream_constraints={
-            "video": True,
-            "audio": False
-        },
-        async_processing=True
-    )
 
-    sync_metrics_update(context)
+    else:
 
-    if context.state.playing:
-        time.sleep(0.25)
-        st.rerun()
+        context = webrtc_streamer(
+            key="exercise-analysis",
+            mode=WebRtcMode.SENDRECV,
+            video_processor_factory=VideoProcessorClass,
 
-    inject_webrtc_styles()
+            rtc_configuration={
+                "iceServers": [
+                    {
+                        "urls": [
+                            "stun:stun.l.google.com:19302"
+                        ]
+                    }
+                ]
+            },
 
+            media_stream_constraints={
+                "video": True,
+                "audio": False
+            },
+
+            async_processing=True
+        )
+
+        sync_metrics_update(context)
+
+        if context.state.playing:
+
+            time.sleep(0.25)
+            st.rerun()
+
+        inject_webrtc_styles()
 
     # ----------------------------------
     # WORKOUT HISTORY
