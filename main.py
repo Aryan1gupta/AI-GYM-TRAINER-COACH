@@ -424,7 +424,7 @@ def main():
                 to activate the camera and AI coach.
             </p>
         </div>
-        """
+        """)
 
         st.markdown(html_content, unsafe_allow_html=True)
 
