@@ -400,33 +400,33 @@ def main():
     # CAMERA / WORKOUT SECTION
     # ----------------------------------
 
-    if not workout_started:
+    
+if not workout_started:
 
-        st.markdown(
-            """
-            <div style="
-                border: 10px dashed #444;
-                border-radius: 0px;
-                padding: 48px 32px;
-                text-align: center;
-                color: #888;
-                margin-top: 32px;
-                margin-bottom: 32px;
-            ">
-                <h2 style="color:#ccc; margin-bottom:8px;">
-                    👈 Set your workout plan
-                </h2>
+    html_content = """
+    <div style="
+        border: 2px dashed #555;
+        border-radius: 12px;
+        padding: 48px 32px;
+        text-align: center;
+        color: #888;
+        margin: 32px 0;
+    ">
+        <h2 style="color:#ccc; margin-bottom:8px;">
+            👈 Set your workout plan
+        </h2>
 
-                <p style="font-size:1.05rem;">
-                    Choose your exercise, sets and reps in the sidebar,
-                    <br>
-                    then click <strong>Start Workout</strong>
-                    to activate the camera and AI coach.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        <p style="font-size:1.05rem;">
+            Choose your exercise, sets and reps in the sidebar,
+            <br>
+            then click <strong>Start Workout</strong>
+            to activate the camera and AI coach.
+        </p>
+    </div>
+    """
+
+    st.markdown(html_content, unsafe_allow_html=True)
+
 
     else:
 
