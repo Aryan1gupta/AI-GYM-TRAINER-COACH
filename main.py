@@ -4,6 +4,7 @@ import os
 import time
 import pandas as pd
 from dotenv import load_dotenv
+import textwrap
 
 from services.auth.login_wall import render_login_wall
 from services.state.session_defaults import initial_session_defaults
@@ -403,7 +404,7 @@ def main():
     
     if not workout_started:
 
-        html_content = """
+        html_content =textwrap.dedent("""
         <div style="
             border: 2px dashed #555;
             border-radius: 12px;
