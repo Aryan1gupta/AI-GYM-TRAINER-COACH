@@ -402,8 +402,7 @@ def main():
     # ----------------------------------
 
     
-    
-if not workout_started:
+    if not workout_started:
 
         html_content =textwrap.dedent("""
         <div style="
